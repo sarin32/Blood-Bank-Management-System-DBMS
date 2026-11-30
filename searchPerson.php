@@ -7,7 +7,7 @@ if($_SESSION["login"] != 1)
 else{
     include_once('header.php');
 
-    $pid = $_POST['pid'];  
+    $pid = mysqli_real_escape_string($con, $_POST['pid']);  
     $sql = "select * from Person where p_id = '$pid'";  
     $result = mysqli_query($con, $sql);  
     $row = mysqli_fetch_array($result);  
